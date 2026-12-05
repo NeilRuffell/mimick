@@ -228,12 +228,14 @@ fn history_section(history: &[VersionHistoryEntry]) -> gtk::Box {
     section
 }
 
-fn error_page(err: &str) -> libadwaita::StatusPage {
-    libadwaita::StatusPage::builder()
-        .icon_name("dialog-warning-symbolic")
-        .title(gettext("Server details unavailable"))
-        .description(fill(gettext("Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n\n{err}"), &[("err", err)]))
-        .build()
+fn error_page(err: &str) -> gtk::Box {
+    let panel = crate::library::status_panel::StatusPanel::new("dialog-warning-symbolic");
+    panel.title.set_label(&gettext("Server details unavailable"));
+    panel.set_description(Some(&fill(
+        gettext("Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n\n{err}"),
+        &[("err", err)],
+    )));
+    panel.root
 }
 
 #[cfg(test)]

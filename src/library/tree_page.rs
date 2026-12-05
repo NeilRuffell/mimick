@@ -9,7 +9,7 @@ pub(super) struct TreePage {
     crumbs: gtk::Box,
     /// Swapped for the Folders path entry while it is open.
     pub(super) crumb_scroller: gtk::ScrolledWindow,
-    empty: libadwaita::StatusPage,
+    empty: crate::library::status_panel::StatusPanel,
 }
 
 pub(super) fn build_tree_page(empty_icon: &str) -> TreePage {
@@ -49,17 +49,15 @@ pub(super) fn build_tree_page(empty_icon: &str) -> TreePage {
 
 fn build_list_area(
     empty_icon: &str,
-) -> (gtk::ScrolledWindow, gtk::ListBox, libadwaita::StatusPage) {
+) -> (gtk::ScrolledWindow, gtk::ListBox, crate::library::status_panel::StatusPanel) {
     let list = gtk::ListBox::builder()
         .selection_mode(gtk::SelectionMode::None)
         .css_classes(["boxed-list"])
         .valign(gtk::Align::Start)
         .build();
-    let empty = libadwaita::StatusPage::builder()
-        .icon_name(empty_icon)
-        .vexpand(true)
-        .visible(false)
-        .build();
+    let empty = crate::library::status_panel::StatusPanel::new(empty_icon);
+    empty.root.set_vexpand(true);
+    empty.root.set_visible(false);
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .margin_top(12)
@@ -68,7 +66,7 @@ fn build_list_area(
         .margin_end(12)
         .build();
     content.append(&list);
-    content.append(&empty);
+    content.append(&empty.root);
     let clamp = libadwaita::Clamp::builder()
         .maximum_size(820)
         .child(&content)
@@ -83,10 +81,10 @@ fn build_list_area(
 
 pub(super) fn show_empty_state(page: &TreePage, empty: Option<(&str, &str)>) {
     if let Some((title, description)) = empty {
-        page.empty.set_title(title);
+        page.empty.title.set_label(title);
         page.empty.set_description(Some(description));
     }
-    page.empty.set_visible(empty.is_some());
+    page.empty.root.set_visible(empty.is_some());
     page.list.set_visible(empty.is_none());
 }
 

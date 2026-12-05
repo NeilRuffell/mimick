@@ -26,7 +26,7 @@ pub(super) struct SharedLinksView {
     pub root: gtk::ScrolledWindow,
     group: libadwaita::PreferencesGroup,
     list: gtk::ListBox,
-    empty: libadwaita::StatusPage,
+    empty: crate::library::status_panel::StatusPanel,
     links: RefCell<Vec<SharedLink>>,
 }
 
@@ -39,14 +39,12 @@ pub(super) fn build_shared_links_view() -> SharedLinksView {
         .css_classes(["boxed-list"])
         .build();
     group.add(&list);
-    let empty = libadwaita::StatusPage::builder()
-        .icon_name("mimick-share-symbolic")
-        .title(gettext("No Shared Links"))
-        .description(gettext(
-            "Create one from an album's or a photo's right-click menu, or from a selection.",
-        ))
-        .visible(false)
-        .build();
+    let empty = crate::library::status_panel::StatusPanel::new("mimick-share-symbolic");
+    empty.title.set_label(&gettext("No Shared Links"));
+    empty.set_description(Some(&gettext(
+        "Create one from an album's or a photo's right-click menu, or from a selection.",
+    )));
+    empty.root.set_visible(false);
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .margin_top(16)
@@ -55,7 +53,7 @@ pub(super) fn build_shared_links_view() -> SharedLinksView {
         .margin_end(16)
         .build();
     content.append(&group);
-    content.append(&empty);
+    content.append(&empty.root);
     let clamp = libadwaita::Clamp::builder()
         .maximum_size(820)
         .child(&content)
@@ -115,7 +113,7 @@ fn render(ui: &Rc<LibraryWindowUi>, links: Vec<SharedLink>) {
         view.list.append(&link_row(ui, link));
     }
     view.group.set_visible(!links.is_empty());
-    view.empty.set_visible(links.is_empty());
+    view.empty.root.set_visible(links.is_empty());
     view.links.replace(links);
 }
 

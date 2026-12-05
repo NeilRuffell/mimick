@@ -21,7 +21,7 @@ pub(super) struct PeopleView {
     search: gtk::SearchEntry,
     show_hidden: gtk::ToggleButton,
     grid: gtk::FlowBox,
-    empty: libadwaita::StatusPage,
+    empty: crate::library::status_panel::StatusPanel,
     pub people: RefCell<Vec<Person>>,
     /// People the server found by name who weren't among those loaded, for the current search.
     found: RefCell<Vec<Person>>,
@@ -42,11 +42,9 @@ pub(super) fn build_people_view() -> PeopleView {
         .margin_start(8)
         .margin_end(8)
         .build();
-    let empty = libadwaita::StatusPage::builder()
-        .icon_name("avatar-default-symbolic")
-        .vexpand(true)
-        .visible(false)
-        .build();
+    let empty = crate::library::status_panel::StatusPanel::new("avatar-default-symbolic");
+    empty.root.set_vexpand(true);
+    empty.root.set_visible(false);
     let root = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .build();
@@ -84,12 +82,12 @@ fn build_toolbar() -> (gtk::Box, gtk::SearchEntry, gtk::ToggleButton) {
     (toolbar, search, show_hidden)
 }
 
-fn scrolled(grid: &gtk::FlowBox, empty: &libadwaita::StatusPage) -> gtk::ScrolledWindow {
+fn scrolled(grid: &gtk::FlowBox, empty: &crate::library::status_panel::StatusPanel) -> gtk::ScrolledWindow {
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .build();
     content.append(grid);
-    content.append(empty);
+    content.append(&empty.root);
     gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
         .vexpand(true)
@@ -167,9 +165,9 @@ fn render(ui: &Rc<LibraryWindowUi>) {
             &gettext("No one matches your search."),
         )
     };
-    view.empty.set_title(title);
+    view.empty.title.set_label(title);
     view.empty.set_description(Some(description));
-    view.empty.set_visible(shown.is_empty());
+    view.empty.root.set_visible(shown.is_empty());
     view.grid.set_visible(!shown.is_empty());
 }
 

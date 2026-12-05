@@ -53,7 +53,7 @@ pub struct MapView {
     pub(super) map: shumate::SimpleMap,
     layer: shumate::MarkerLayer,
     here_layer: shumate::MarkerLayer,
-    pub(super) status: libadwaita::StatusPage,
+    pub(super) status: crate::library::status_panel::StatusPanel,
     resize_watch: gtk::DrawingArea,
     pub(super) controls: MapControls,
     pub(super) album: AlbumScope,
@@ -108,7 +108,7 @@ pub fn build_map_view() -> MapView {
     let overlay = gtk::Overlay::builder().child(&map).build();
     overlay.add_overlay(&album.chip);
     overlay.add_overlay(&resize_watch);
-    overlay.add_overlay(&status);
+    overlay.add_overlay(&status.root);
     overlay.add_overlay(&controls.root);
     overlay.add_overlay(&search.root);
     let root = libadwaita::ToastOverlay::new();

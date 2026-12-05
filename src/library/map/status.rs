@@ -13,15 +13,14 @@ pub(super) enum Status<'a> {
     Hidden,
 }
 
-pub(super) fn status_page() -> libadwaita::StatusPage {
-    libadwaita::StatusPage::builder()
-        .icon_name("mark-location-symbolic")
-        .halign(gtk::Align::Center)
-        .valign(gtk::Align::Center)
-        .can_target(false)
-        .css_classes(["card", "compact", "mimick-map-status"])
-        .visible(false)
-        .build()
+pub(super) fn status_page() -> crate::library::status_panel::StatusPanel {
+    let panel = crate::library::status_panel::StatusPanel::new("mark-location-symbolic");
+    panel.root.set_halign(gtk::Align::Center);
+    panel.root.set_valign(gtk::Align::Center);
+    panel.root.set_can_target(false);
+    panel.root.set_css_classes(&["card", "compact", "mimick-map-status"]);
+    panel.root.set_visible(false);
+    panel
 }
 
 pub(super) fn show_status(view: &MapView, status: Status<'_>) {
@@ -33,12 +32,12 @@ pub(super) fn show_status(view: &MapView, status: Status<'_>) {
         ),
         Status::Error(err) => (&gettext("Could Not Load the Map"), err.to_string()),
         Status::Hidden => {
-            view.status.set_visible(false);
+            view.status.root.set_visible(false);
             return;
         }
     };
-    view.status.set_title(title);
+    view.status.title.set_label(title);
     view.status
         .set_description((!description.is_empty()).then_some(description.as_str()));
-    view.status.set_visible(true);
+    view.status.root.set_visible(true);
 }

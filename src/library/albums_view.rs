@@ -109,7 +109,7 @@ pub struct AlbumsViewParts {
     owned_section: gtk::Box,
     shared_section: gtk::Box,
     /// Shown on the Shared Albums page when there is nothing to list.
-    empty: libadwaita::StatusPage,
+    empty: crate::library::status_panel::StatusPanel,
     cached_albums: Rc<RefCell<Vec<LibraryAlbum>>>,
     cached_click: Rc<RefCell<Option<AlbumClick>>>,
     pub search_query: Rc<RefCell<String>>,
@@ -141,7 +141,7 @@ pub fn build_albums_view() -> AlbumsViewParts {
     outer.append(&owned_section);
     outer.append(&shared_section);
     let empty = build_empty_state();
-    outer.append(&empty);
+    outer.append(&empty.root);
 
     let root = gtk::ScrolledWindow::builder()
         .child(&outer)
@@ -338,11 +338,10 @@ fn render_albums(parts: &AlbumsViewParts) {
     parts.populated.set(true);
 }
 
-fn build_empty_state() -> libadwaita::StatusPage {
-    libadwaita::StatusPage::builder()
-        .icon_name("folder-publicshare-symbolic")
-        .visible(false)
-        .build()
+fn build_empty_state() -> crate::library::status_panel::StatusPanel {
+    let empty = crate::library::status_panel::StatusPanel::new("folder-publicshare-symbolic");
+    empty.root.set_visible(false);
+    empty
 }
 
 /// Explain an empty Shared Albums page; without the user id albums can't be sorted by owner.
@@ -358,9 +357,9 @@ fn show_empty_state(parts: &AlbumsViewParts, visible: bool, user_unknown: bool) 
             &gettext("Share one of your albums, or ask someone to share one with you."),
         )
     };
-    parts.empty.set_title(title);
+    parts.empty.title.set_label(title);
     parts.empty.set_description(Some(description));
-    parts.empty.set_visible(visible);
+    parts.empty.root.set_visible(visible);
 }
 
 /// Own-album actions, member actions, or none while the current user is unknown.

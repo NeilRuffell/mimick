@@ -25,7 +25,7 @@ pub(super) struct DuplicatesView {
     stage: gtk::Box,
     dismiss: gtk::Button,
     resolve: gtk::Button,
-    empty: libadwaita::StatusPage,
+    empty: crate::library::status_panel::StatusPanel,
     groups: RefCell<Vec<DuplicateGroup>>,
     index: Cell<usize>,
     keep: RefCell<HashSet<String>>,
@@ -47,10 +47,8 @@ pub(super) fn build_duplicates_view() -> DuplicatesView {
         .vexpand(true)
         .build();
     let (dismiss, resolve) = choice_buttons();
-    let empty = libadwaita::StatusPage::builder()
-        .icon_name("edit-copy-symbolic")
-        .vexpand(true)
-        .build();
+    let empty = crate::library::status_panel::StatusPanel::new("edit-copy-symbolic");
+    empty.root.set_vexpand(true);
     let review = review_layout(&ReviewParts {
         position: &position,
         prev: &prev,
@@ -61,7 +59,7 @@ pub(super) fn build_duplicates_view() -> DuplicatesView {
     });
     let root = gtk::Stack::builder().vexpand(true).build();
     root.add_named(&super::build_loading_view(), Some("loading"));
-    root.add_named(&empty, Some("empty"));
+    root.add_named(&empty.root, Some("empty"));
     root.add_named(&review, Some("review"));
     DuplicatesView {
         root,
@@ -93,7 +91,7 @@ fn choice_buttons() -> (gtk::Button, gtk::Button) {
 }
 
 fn show_empty(view: &DuplicatesView) {
-    view.empty.set_title(&gettext("No Duplicates"));
+    view.empty.title.set_label(&gettext("No Duplicates"));
     view.empty.set_description(Some(&gettext(
         "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs.",
     )));
@@ -209,7 +207,7 @@ fn reload(ui: &Rc<LibraryWindowUi>) {
             Err(err) => {
                 ui.duplicates
                     .empty
-                    .set_title(&gettext("Could Not Load Duplicates"));
+                    .title.set_label(&gettext("Could Not Load Duplicates"));
                 ui.duplicates.empty.set_description(Some(&fill(
                     gettext("{err}\n\nYour API key needs the '{permission}' permission."),
                     &[("err", &err), ("permission", "duplicate.read")],

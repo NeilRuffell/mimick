@@ -313,14 +313,12 @@ fn picker_shell(list: &gtk::ListBox, count: usize, empty: bool) -> libadwaita::D
         .title_widget(&title)
         .build();
     let content: gtk::Widget = if empty {
-        libadwaita::StatusPage::builder()
-            .icon_name("mimick-share-symbolic")
-            .title(gettext("No Links to Add To"))
-            .description(gettext(
-                "Albums' links always show the whole album. Make a link for some photos with Create Share Link first.",
-            ))
-            .build()
-            .upcast()
+        let panel = crate::library::status_panel::StatusPanel::new("mimick-share-symbolic");
+        panel.title.set_label(&gettext("No Links to Add To"));
+        panel.set_description(Some(&gettext(
+            "Albums' links always show the whole album. Make a link for some photos with Create Share Link first.",
+        )));
+        panel.root.upcast()
     } else {
         clamped_list(list).upcast()
     };

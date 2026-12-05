@@ -149,7 +149,7 @@ struct Inbox {
     ui: Rc<LibraryWindowUi>,
     dialog: libadwaita::Dialog,
     list: gtk::ListBox,
-    empty: libadwaita::StatusPage,
+    empty: crate::library::status_panel::StatusPanel,
     mark_all: gtk::Button,
     items: RefCell<Vec<Notification>>,
 }
@@ -175,15 +175,13 @@ impl Inbox {
             .css_classes(["boxed-list"])
             .valign(gtk::Align::Start)
             .build();
-        let empty = libadwaita::StatusPage::builder()
-            .icon_name("preferences-system-notifications-symbolic")
-            .title(gettext("No Notifications"))
-            .description(gettext(
-                "Album invites and messages from Immich show up here.",
-            ))
-            .vexpand(true)
-            .visible(false)
-            .build();
+        let empty = crate::library::status_panel::StatusPanel::new("preferences-system-notifications-symbolic");
+        empty.title.set_label(&gettext("No Notifications"));
+        empty.set_description(Some(&gettext(
+            "Album invites and messages from Immich show up here.",
+        )));
+        empty.root.set_vexpand(true);
+        empty.root.set_visible(false);
         let mark_all = gtk::Button::builder()
             .label(gettext("Mark All Read"))
             .sensitive(false)
@@ -232,12 +230,12 @@ impl Inbox {
                 Err(err) => {
                     inbox
                         .empty
-                        .set_title(&gettext("Couldn't Load Notifications"));
+                        .title.set_label(&gettext("Couldn't Load Notifications"));
                     inbox.empty.set_description(Some(&fill(
                         gettext("{err}\n\nYour API key needs the “{permission}” permission."),
                         &[("err", &err), ("permission", "notification.read")],
                     )));
-                    inbox.empty.set_visible(true);
+                    inbox.empty.root.set_visible(true);
                 }
             }
         });
@@ -248,7 +246,7 @@ impl Inbox {
         for item in &items {
             self.list.append(&self.row(item));
         }
-        self.empty.set_visible(items.is_empty());
+        self.empty.root.set_visible(items.is_empty());
         self.list.set_visible(!items.is_empty());
         self.mark_all
             .set_sensitive(items.iter().any(Notification::is_unread));
@@ -351,7 +349,7 @@ fn level_icon(level: &str) -> &'static str {
 /// "Mark All Read" in the header; the list scrolls, or the empty page fills the dialog.
 fn inbox_dialog(
     list: &gtk::ListBox,
-    empty: &libadwaita::StatusPage,
+    empty: &crate::library::status_panel::StatusPanel,
     mark_all: &gtk::Button,
 ) -> libadwaita::Dialog {
     let header = libadwaita::HeaderBar::new();
@@ -360,7 +358,7 @@ fn inbox_dialog(
         .orientation(gtk::Orientation::Vertical)
         .build();
     content.append(&clamped_list(list));
-    content.append(empty);
+    content.append(&empty.root);
     scrolling_dialog(&gettext("Notifications"), &header, &content, (440, 560))
 }
 
