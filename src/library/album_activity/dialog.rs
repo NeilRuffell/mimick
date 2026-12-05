@@ -71,16 +71,17 @@ fn present(ui: &Rc<LibraryWindowUi>, album: &LibraryAlbum, on_change: Box<dyn Fn
     scroller
         .vadjustment()
         .connect_upper_notify(|adj| adj.set_value(adj.upper()));
-    let toolbar = libadwaita::ToolbarView::new();
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
     let header = libadwaita::HeaderBar::builder()
         .title_widget(&crate::library::window_title::title_labels(
             &gettext("Activity"),
             &album.album_name,
         ).0)
         .build();
-    toolbar.add_top_bar(&header);
-    toolbar.set_content(Some(&scroller));
-    toolbar.add_bottom_bar(&feed.composer);
+    toolbar.append(&header);
+    scroller.set_vexpand(true);
+    toolbar.append(&scroller);
+    toolbar.append(&feed.composer);
     let dialog = libadwaita::Dialog::builder()
         .content_width(420)
         .content_height(560)

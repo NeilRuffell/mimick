@@ -47,13 +47,13 @@ pub(super) fn picker_dialog(
         .vexpand(true)
         .child(&clamp)
         .build();
-    let toolbar = libadwaita::ToolbarView::builder()
-        .content(&scroller)
-        .build();
-    toolbar.add_top_bar(&header);
-    toolbar.add_top_bar(&search);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    toolbar.append(&search);
+    scroller.set_vexpand(true);
+    toolbar.append(&scroller);
     if let Some(add) = add {
-        toolbar.add_bottom_bar(&add_bar(add));
+        toolbar.append(&add_bar(add));
     }
     libadwaita::Dialog::builder()
         .title(title)

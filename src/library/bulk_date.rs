@@ -339,8 +339,10 @@ fn dialog_shell(form: &DateForm, subtitle: &str) -> (libadwaita::Dialog, gtk::Bu
     content.set_margin_bottom(18);
     content.set_margin_start(12);
     content.set_margin_end(12);
-    let toolbar = libadwaita::ToolbarView::builder().content(&content).build();
-    toolbar.add_top_bar(&header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    content.set_vexpand(true);
+    toolbar.append(&content);
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("Change Date and Time"))
         .content_width(420)

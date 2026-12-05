@@ -347,9 +347,10 @@ fn dialog_with_body(body: &gtk::Box) -> libadwaita::Dialog {
         .vexpand(true)
         .child(body)
         .build();
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&libadwaita::HeaderBar::new());
-    toolbar.set_content(Some(&scroller));
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&libadwaita::HeaderBar::new());
+    scroller.set_vexpand(true);
+    toolbar.append(&scroller);
     libadwaita::Dialog::builder()
         .title(gettext("Add Partner"))
         .content_width(420)

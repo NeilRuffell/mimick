@@ -116,9 +116,10 @@ fn build_dialog(
         .build();
     let header = libadwaita::HeaderBar::new();
     header.pack_end(merge);
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&header);
-    toolbar.set_content(Some(&scroller));
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    scroller.set_vexpand(true);
+    toolbar.append(&scroller);
     libadwaita::Dialog::builder()
         .title(fill(
             gettext("Merge Into {name}"),

@@ -58,8 +58,10 @@ fn show(ui: &Rc<LibraryWindowUi>, url: &str, code: (Vec<bool>, usize)) {
     content.append(&code_area(code));
     content.append(&url_label(url));
     content.append(&copy_button(url));
-    let toolbar = libadwaita::ToolbarView::builder().content(&content).build();
-    toolbar.add_top_bar(&libadwaita::HeaderBar::new());
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&libadwaita::HeaderBar::new());
+    content.set_vexpand(true);
+    toolbar.append(&content);
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("QR Code"))
         .content_width(360)

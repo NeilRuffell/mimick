@@ -170,10 +170,10 @@ pub(super) fn scrolling_dialog(
         .vexpand(true)
         .child(content)
         .build();
-    let toolbar = libadwaita::ToolbarView::builder()
-        .content(&scroller)
-        .build();
-    toolbar.add_top_bar(header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(header);
+    scroller.set_vexpand(true);
+    toolbar.append(&scroller);
     libadwaita::Dialog::builder()
         .title(title)
         .content_width(width)

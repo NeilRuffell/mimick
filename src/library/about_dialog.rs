@@ -144,8 +144,10 @@ fn build_dialog(content: &gtk::Box) -> libadwaita::Dialog {
         .propagate_natural_height(true)
         .child(content)
         .build();
-    let toolbar = libadwaita::ToolbarView::builder().content(&scroll).build();
-    toolbar.add_top_bar(&header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    scroll.set_vexpand(true);
+    toolbar.append(&scroll);
     libadwaita::Dialog::builder()
         .title(gettext("Immich Server"))
         .content_width(640)
