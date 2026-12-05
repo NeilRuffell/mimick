@@ -76,9 +76,10 @@ fn build_inspector(parent: &impl gtk::prelude::IsA<gtk::Window>) -> InspectorPar
         .hscrollbar_policy(gtk::PolicyType::Never)
         .child(&content)
         .build();
-    let toolbar = adw::ToolbarView::builder().build();
-    toolbar.add_top_bar(&adw::HeaderBar::builder().show_title(true).build());
-    toolbar.set_content(Some(&main_scroll));
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&adw::HeaderBar::builder().show_title(true).build());
+    main_scroll.set_vexpand(true);
+    toolbar.append(&main_scroll);
     dialog.set_content(Some(&toolbar));
 
     let (retry_all_btn, clear_failed_btn) = append_action_buttons(&content);

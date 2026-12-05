@@ -229,11 +229,11 @@ fn dialog_shell(
         .build();
     bottom.append(hint);
     bottom.append(remove);
-    let toolbar = libadwaita::ToolbarView::builder()
-        .content(&scroller)
-        .build();
-    toolbar.add_top_bar(&header);
-    toolbar.add_bottom_bar(&bottom);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    scroller.set_vexpand(true);
+    toolbar.append(&scroller);
+    toolbar.append(&bottom);
     toasts.set_child(Some(&toolbar));
     libadwaita::Dialog::builder()
         .title(gettext("Photos in Link"))

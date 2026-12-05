@@ -121,8 +121,10 @@ fn dialog_shell(subtitle: &str, content: &gtk::Box, save: &gtk::Button) -> libad
         .build();
     header.pack_start(&cancel);
     header.pack_end(save);
-    let toolbar = libadwaita::ToolbarView::builder().content(content).build();
-    toolbar.add_top_bar(&header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    content.set_vexpand(true);
+    toolbar.append(content);
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("Set Location"))
         .content_width(560)

@@ -101,8 +101,8 @@ fn build_staging_ui(
     gtk::Label,
 ) {
     let (header, upload_btn, upload_album_btn, select_all_btn) = build_staging_header();
-    let toolbar = libadwaita::ToolbarView::builder().build();
-    toolbar.add_top_bar(&header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
 
     let select_toggle = gtk::ToggleButton::builder().active(true).build();
     let narrow = Rc::new(Cell::new(false));
@@ -120,8 +120,9 @@ fn build_staging_ui(
         .build();
     status_label.set_text(&status_text(0, grid.model.n_items()));
 
-    toolbar.set_content(Some(&grid.scrolled));
-    toolbar.add_bottom_bar(&status_label);
+    grid.scrolled.set_vexpand(true);
+    toolbar.append(&grid.scrolled);
+    toolbar.append(&status_label);
     window.set_content(Some(&toolbar));
 
     (

@@ -244,11 +244,11 @@ fn checklist_dialog(
         .vexpand(true)
         .child(&clamp)
         .build();
-    let toolbar = libadwaita::ToolbarView::builder()
-        .content(&scroller)
-        .build();
-    toolbar.add_top_bar(&header);
-    toolbar.add_top_bar(&search);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    toolbar.append(&search);
+    scroller.set_vexpand(true);
+    toolbar.append(&scroller);
     libadwaita::Dialog::builder()
         .title(title)
         .content_width(400)

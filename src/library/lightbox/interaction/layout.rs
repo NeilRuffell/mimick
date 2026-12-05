@@ -77,7 +77,7 @@ pub(super) fn lay_out(
     picture: &PictureArea,
     layers: &Layers,
 ) -> (ActionBar, DetailsPane, gtk::Box) {
-    header.toolbar.add_top_bar(&layers.edit_mode.header);
+    header.toolbar.append(&layers.edit_mode.header);
     let initial_full = ui.ctx.config.read().data.library_preview_full_resolution;
     let actions = build_action_bar(initial_full);
     // The full bar doesn't fit a 360 px window; Ctrl+0 still resets the zoom,
@@ -97,6 +97,7 @@ pub(super) fn lay_out(
     viewer.insert_child_after(&layers.stack.root, Some(&picture.overlay));
     viewer.append(&layers.edit_mode.panel);
     let body = build_split_view(ui, &viewer, &details, &header.details_btn);
-    header.toolbar.set_content(Some(&body));
+    body.set_vexpand(true);
+    header.toolbar.append(&body);
     (actions, details, viewer)
 }

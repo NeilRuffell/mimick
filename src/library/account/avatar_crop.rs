@@ -433,9 +433,10 @@ fn crop_dialog(crop: &AvatarCrop, zoom: &gtk::Adjustment) -> (libadwaita::Dialog
         .build();
     content.append(crop);
     content.append(&zoom_row);
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&header);
-    toolbar.set_content(Some(&content));
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    content.set_vexpand(true);
+    toolbar.append(&content);
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("Crop Picture"))
         .content_width(420)

@@ -206,8 +206,10 @@ fn dialog_shell(
     header.pack_end(&save_btn);
     let page = libadwaita::PreferencesPage::new();
     page.add(group);
-    let toolbar = libadwaita::ToolbarView::builder().content(&page).build();
-    toolbar.add_top_bar(&header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    page.set_vexpand(true);
+    toolbar.append(&page);
     let dialog = libadwaita::Dialog::builder()
         .title(title)
         .content_width(460)

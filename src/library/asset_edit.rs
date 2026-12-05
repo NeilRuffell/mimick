@@ -269,8 +269,10 @@ fn dialog_shell(form: &EditForm) -> (libadwaita::Dialog, gtk::Button, gtk::Butto
         .margin_end(12)
         .build();
     content.append(&form.group);
-    let toolbar = libadwaita::ToolbarView::builder().content(&content).build();
-    toolbar.add_top_bar(&header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    content.set_vexpand(true);
+    toolbar.append(&content);
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("Edit Info"))
         .content_width(440)

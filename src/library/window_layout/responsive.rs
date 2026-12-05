@@ -74,9 +74,10 @@ pub(super) fn build_nav(
     header: &libadwaita::HeaderBar,
     split: &libadwaita::OverlaySplitView,
 ) -> (libadwaita::NavigationView, libadwaita::ToastOverlay) {
-    let toolbar = libadwaita::ToolbarView::builder().build();
-    toolbar.add_top_bar(header);
-    toolbar.set_content(Some(split));
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(header);
+    split.set_vexpand(true);
+    toolbar.append(split);
     let nav = libadwaita::NavigationView::new();
     let root_page = libadwaita::NavigationPage::builder()
         .child(&toolbar)

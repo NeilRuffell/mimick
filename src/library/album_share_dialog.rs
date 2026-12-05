@@ -46,8 +46,10 @@ pub(super) fn present(ui: Rc<LibraryWindowUi>, album: LibraryAlbum) {
     let page = libadwaita::PreferencesPage::new();
     page.add(&members);
     page.add(&people);
-    let toolbar = libadwaita::ToolbarView::builder().content(&page).build();
-    toolbar.add_top_bar(&libadwaita::HeaderBar::new());
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&libadwaita::HeaderBar::new());
+    page.set_vexpand(true);
+    toolbar.append(&page);
     let dialog = libadwaita::Dialog::builder()
         .title(fill(
             gettext("Share “{album_name}”"),

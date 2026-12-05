@@ -51,7 +51,7 @@ pub(crate) fn lightbox_title_cap(ui: &LibraryWindowUi) -> usize {
 /// Navigation page with its header bar (back, prev/next, details toggle).
 pub(crate) struct LightboxHeader {
     pub(super) page: libadwaita::NavigationPage,
-    pub(super) toolbar: libadwaita::ToolbarView,
+    pub(super) toolbar: gtk::Box,
     pub(super) bar: libadwaita::HeaderBar,
     pub(super) prev_btn: gtk::Button,
     pub(super) next_btn: gtk::Button,
@@ -135,7 +135,7 @@ pub(crate) fn build_header(ui: &Rc<LibraryWindowUi>, initial_filename: &str) -> 
         .title(truncate_filename(initial_filename, lightbox_title_cap(ui)))
         .can_pop(true)
         .build();
-    let toolbar = libadwaita::ToolbarView::builder().build();
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
     let header = libadwaita::HeaderBar::builder()
         .show_back_button(false)
         .build();
@@ -161,7 +161,7 @@ pub(crate) fn build_header(ui: &Rc<LibraryWindowUi>, initial_filename: &str) -> 
     let menu_btn = icon_button("view-more-symbolic", &gettext("More (Shift+F10)"));
     header.pack_end(&menu_btn);
     header.pack_end(&details_btn);
-    toolbar.add_top_bar(&header);
+    toolbar.append(&header);
     page.set_child(Some(&toolbar));
     LightboxHeader {
         page,

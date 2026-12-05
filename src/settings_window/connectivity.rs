@@ -400,8 +400,10 @@ fn header_dialog_shell(
     group.add(scope_row);
     let page = adw::PreferencesPage::new();
     page.add(&group);
-    let toolbar = adw::ToolbarView::builder().content(&page).build();
-    toolbar.add_top_bar(&header_bar);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header_bar);
+    page.set_vexpand(true);
+    toolbar.append(&page);
     adw::Dialog::builder()
         .title(gettext("Add Custom Header"))
         .content_width(420)

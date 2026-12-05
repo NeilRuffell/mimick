@@ -112,8 +112,10 @@ fn present_dates(ui: &Rc<LibraryWindowUi>, range: &DayRange) {
         .build();
     let header = libadwaita::HeaderBar::new();
     header.pack_end(&show);
-    let toolbar = libadwaita::ToolbarView::builder().content(&page).build();
-    toolbar.add_top_bar(&header);
+    let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    toolbar.append(&header);
+    page.set_vexpand(true);
+    toolbar.append(&page);
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("Dates"))
         .content_width(360)

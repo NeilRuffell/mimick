@@ -80,12 +80,13 @@ fn configure_toolbar_view(
     window: &adw::ApplicationWindow,
     view_stack: &adw::ViewStack,
 ) {
-    let toolbar_view = adw::ToolbarView::builder().build();
+    let toolbar_view = gtk::Box::new(gtk::Orientation::Vertical, 0);
     let (header, switcher) = build_header_bar(app, window, view_stack);
-    toolbar_view.add_top_bar(&header);
-    toolbar_view.set_content(Some(view_stack));
+    toolbar_view.append(&header);
+    view_stack.set_vexpand(true);
+    toolbar_view.append(view_stack);
     let switcher_bar = adw::ViewSwitcherBar::builder().stack(view_stack).build();
-    toolbar_view.add_bottom_bar(&switcher_bar);
+    toolbar_view.append(&switcher_bar);
     window.set_content(Some(&toolbar_view));
     add_narrow_switcher(window, &switcher, &switcher_bar);
 }
