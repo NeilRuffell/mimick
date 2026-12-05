@@ -20,10 +20,10 @@ pub(super) fn picker_dialog(
     add: Option<&gtk::Button>,
 ) -> libadwaita::Dialog {
     let header = libadwaita::HeaderBar::builder()
-        .title_widget(&libadwaita::WindowTitle::new(
+        .title_widget(&crate::library::window_title::title_labels(
             title,
             &count_label(count as u64),
-        ))
+        ).0)
         .build();
     let search = gtk::Box::builder()
         .margin_start(12)

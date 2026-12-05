@@ -40,6 +40,7 @@ pub mod asset_object;
 mod bottom_nav;
 mod button_content;
 mod status_panel;
+mod window_title;
 mod bulk_date;
 mod bulk_more;
 mod bulk_overflow;

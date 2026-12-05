@@ -114,10 +114,10 @@ fn dialog_shell(subtitle: &str, content: &gtk::Box, save: &gtk::Button) -> libad
     let header = libadwaita::HeaderBar::builder()
         .show_start_title_buttons(false)
         .show_end_title_buttons(false)
-        .title_widget(&libadwaita::WindowTitle::new(
+        .title_widget(&crate::library::window_title::title_labels(
             &gettext("Set Location"),
             subtitle,
-        ))
+        ).0)
         .build();
     header.pack_start(&cancel);
     header.pack_end(save);

@@ -79,7 +79,7 @@ pub(super) struct EditWidgets {
     pub(super) header: libadwaita::HeaderBar,
     /// Stands in for the action bar under the photo while editing.
     pub(super) panel: gtk::Box,
-    pub(super) title: libadwaita::WindowTitle,
+    pub(super) subtitle: gtk::Label,
     pub(super) cancel: gtk::Button,
     pub(super) save: gtk::Button,
     pub(super) reset: gtk::Button,
@@ -108,7 +108,7 @@ impl EditWidgets {
         let revert = menu_button_item(&gettext("Revert to Original…"));
         revert.add_css_class("mimick-edit-revert");
         let (keep_details, stack_copy) = copy_choices();
-        let title = libadwaita::WindowTitle::new(&gettext("Edit Photo"), "");
+        let (title, subtitle) = crate::library::window_title::title_labels(&gettext("Edit Photo"), "");
         let header = edit_header(
             &title,
             &cancel,
@@ -123,7 +123,7 @@ impl EditWidgets {
         Self {
             header,
             panel,
-            title,
+            subtitle,
             cancel,
             save,
             reset,
@@ -210,7 +210,7 @@ fn tool_stack(pages: [&gtk::Box; 4]) -> libadwaita::ViewStack {
 
 /// Without the window buttons, so Cancel, the title, the menu, and Save fit a phone.
 fn edit_header(
-    title: &libadwaita::WindowTitle,
+    title: &gtk::Box,
     cancel: &gtk::Button,
     save: &gtk::Button,
     items: &[&gtk::Button],

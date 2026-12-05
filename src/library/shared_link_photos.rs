@@ -26,7 +26,7 @@ struct PhotosDialog {
     link_id: String,
     on_changed: Rc<dyn Fn()>,
     dialog: libadwaita::Dialog,
-    title: libadwaita::WindowTitle,
+    subtitle: gtk::Label,
     grid: gtk::FlowBox,
     remove: gtk::Button,
     hint: gtk::Label,
@@ -53,7 +53,7 @@ pub(super) fn present(ui: &Rc<LibraryWindowUi>, link: &SharedLink, on_changed: R
 
 impl PhotosDialog {
     fn new(ui: &Rc<LibraryWindowUi>, link_id: String, on_changed: Rc<dyn Fn()>) -> Self {
-        let title = libadwaita::WindowTitle::new(&gettext("Photos in Link"), "");
+        let (title, subtitle) = crate::library::window_title::title_labels(&gettext("Photos in Link"), "");
         let grid = gtk::FlowBox::builder()
             .selection_mode(gtk::SelectionMode::None)
             .homogeneous(true)
@@ -87,7 +87,7 @@ impl PhotosDialog {
             link_id,
             on_changed,
             dialog,
-            title,
+            subtitle,
             grid,
             remove,
             hint,
@@ -119,8 +119,8 @@ impl PhotosDialog {
         self.grid.remove_all();
         self.selected.borrow_mut().clear();
         self.sync_selection();
-        self.title
-            .set_subtitle(&count_label(link.assets.len() as u64));
+        self.subtitle.set_label(&count_label(link.assets.len() as u64));
+        self.subtitle.set_visible(true);
         for asset in &link.assets {
             self.grid.append(&self.tile(&asset.id));
         }
@@ -209,7 +209,7 @@ impl PhotosDialog {
 
 /// The grid scrolls between the header and a bottom bar with the hint or Remove.
 fn dialog_shell(
-    title: &libadwaita::WindowTitle,
+    title: &gtk::Box,
     grid: &gtk::FlowBox,
     (remove, hint): (&gtk::Button, &gtk::Label),
     toasts: &libadwaita::ToastOverlay,
@@ -307,8 +307,8 @@ fn link_row(ui: &Rc<LibraryWindowUi>, link: &SharedLink) -> libadwaita::ActionRo
 }
 
 fn picker_shell(list: &gtk::ListBox, count: usize, empty: bool) -> libadwaita::Dialog {
-    let title =
-        libadwaita::WindowTitle::new(&gettext("Add to Share Link"), &count_label(count as u64));
+    let (title, _) =
+        crate::library::window_title::title_labels(&gettext("Add to Share Link"), &count_label(count as u64));
     let header = libadwaita::HeaderBar::builder()
         .title_widget(&title)
         .build();

@@ -73,10 +73,10 @@ fn present(ui: &Rc<LibraryWindowUi>, album: &LibraryAlbum, on_change: Box<dyn Fn
         .connect_upper_notify(|adj| adj.set_value(adj.upper()));
     let toolbar = libadwaita::ToolbarView::new();
     let header = libadwaita::HeaderBar::builder()
-        .title_widget(&libadwaita::WindowTitle::new(
+        .title_widget(&crate::library::window_title::title_labels(
             &gettext("Activity"),
             &album.album_name,
-        ))
+        ).0)
         .build();
     toolbar.add_top_bar(&header);
     toolbar.set_content(Some(&scroller));

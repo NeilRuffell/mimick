@@ -440,7 +440,8 @@ impl Lightbox {
             (false, true, true) => gettext("Saves a copy stacked with the original"),
             (false, true, false) => gettext("Saves as a new photo"),
         };
-        w.title.set_subtitle(&subtitle);
+        w.subtitle.set_label(&subtitle);
+        w.subtitle.set_visible(!subtitle.is_empty());
     }
 
     /// Leaves edit mode without saving and puts the photo back.
