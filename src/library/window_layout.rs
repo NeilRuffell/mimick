@@ -50,7 +50,7 @@ pub(super) struct ControlsParts {
     source_revealer: gtk::Revealer,
     sort_mode: gtk::DropDown,
     upload_button: libadwaita::SplitButton,
-    upload_content: libadwaita::ButtonContent,
+    upload_label: gtk::Label,
 }
 
 pub(super) struct TransferParts {
@@ -363,7 +363,7 @@ fn build_controls(slideshow: &gtk::Button) -> ControlsParts {
         ]))
         .selected(0)
         .build();
-    let (upload_button, upload_content) = build_upload_button();
+    let (upload_button, upload_label) = build_upload_button();
     let spacer = gtk::Box::builder().hexpand(true).build();
     let root = hbox(&[
         sort_mode.upcast_ref(),
@@ -381,7 +381,7 @@ fn build_controls(slideshow: &gtk::Button) -> ControlsParts {
         source_revealer,
         sort_mode,
         upload_button,
-        upload_content,
+        upload_label,
     }
 }
 
@@ -407,11 +407,9 @@ fn build_source_switch() -> (gtk::DropDown, gtk::Revealer) {
 }
 
 /// Upload, with Paste in its menu: the touch way in, and where Ctrl+V is shown.
-fn build_upload_button() -> (libadwaita::SplitButton, libadwaita::ButtonContent) {
-    let content = libadwaita::ButtonContent::builder()
-        .icon_name("mimick-upload-symbolic")
-        .label(gettext("Upload"))
-        .build();
+fn build_upload_button() -> (libadwaita::SplitButton, gtk::Label) {
+    let (content, _, label) =
+        super::button_content::icon_label("mimick-upload-symbolic", &gettext("Upload"), false);
     let paste = gtk::gio::MenuItem::new(Some(&gettext("Paste from Clipboard")), Some("win.paste"));
     paste.set_attribute_value("accel", Some(&"<Control>v".to_variant()));
     let menu = gtk::gio::Menu::new();
@@ -423,7 +421,7 @@ fn build_upload_button() -> (libadwaita::SplitButton, libadwaita::ButtonContent)
         .dropdown_tooltip(gettext("More ways to upload"))
         .css_classes(["mimick-pressable", "suggested-action"])
         .build();
-    (button, content)
+    (button, label)
 }
 
 /// Stack of loading/empty/error states and the grid, Explore, and Albums views.

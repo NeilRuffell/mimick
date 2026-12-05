@@ -82,8 +82,8 @@ pub(super) fn sync(ui: &LibraryWindowUi, location: &Location) {
     let main = shown.and_then(task);
     ui.bulk.task.set_visible(main.is_some());
     if let Some((icon, label)) = main {
-        ui.bulk.task_content.set_icon_name(icon);
-        ui.bulk.task_content.set_label(&label);
+        ui.bulk.task_icon.set_icon_name(Some(icon));
+        ui.bulk.task_label.set_label(&label);
         // With them the labelled task overflows a 360 px phone; trash mode shows them again.
         ui.bulk.download.set_visible(false);
         ui.bulk.delete.set_visible(false);
@@ -128,13 +128,7 @@ fn main_button(ui: &Rc<LibraryWindowUi>, utility: Utility) -> Option<gtk::Widget
         _ => gettext("Select photos, then Add Location"),
     };
     let button = gtk::Button::builder()
-        .child(
-            &libadwaita::ButtonContent::builder()
-                .icon_name(icon)
-                .label(label)
-                .can_shrink(true)
-                .build(),
-        )
+        .child(&super::button_content::icon_label(icon, &label, true).0)
         .valign(gtk::Align::Center)
         .css_classes(["suggested-action"])
         .build();

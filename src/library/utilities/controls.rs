@@ -79,11 +79,12 @@ fn size_label(mb: u64) -> String {
 pub(super) fn dates_button(ui: &Rc<LibraryWindowUi>, range: &DayRange) -> gtk::Widget {
     let button = gtk::Button::builder()
         .child(
-            &libadwaita::ButtonContent::builder()
-                .icon_name("x-office-calendar-symbolic")
-                .label(gettext("Dates"))
-                .can_shrink(true)
-                .build(),
+            &crate::library::button_content::icon_label(
+                "x-office-calendar-symbolic",
+                &gettext("Dates"),
+                true,
+            )
+            .0,
         )
         .tooltip_text(gettext("Show only photos taken between two days"))
         .valign(gtk::Align::Center)

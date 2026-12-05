@@ -32,12 +32,7 @@ pub(super) struct TagsView {
 pub(super) fn build_tags_view() -> TagsView {
     let page = build_tree_page("mimick-tag-symbolic");
     let new_tag = gtk::Button::builder()
-        .child(
-            &libadwaita::ButtonContent::builder()
-                .icon_name("list-add-symbolic")
-                .label(gettext("New Tag"))
-                .build(),
-        )
+        .child(&super::button_content::icon_label("list-add-symbolic", &gettext("New Tag"), false).0)
         .build();
     page.toolbar.append(&new_tag);
     TagsView {

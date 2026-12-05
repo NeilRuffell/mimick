@@ -127,9 +127,9 @@ pub(super) fn add_narrow_breakpoint(
     );
     // Phones show Upload as its icon alone, leaving the row room beside Newest and Slideshow.
     narrow_bp.add_setter(
-        &content.controls.upload_content,
-        "label",
-        Some(&"".to_value()),
+        &content.controls.upload_label,
+        "visible",
+        Some(&false.to_value()),
     );
     narrow_bp.add_setter(
         &content.header.top,

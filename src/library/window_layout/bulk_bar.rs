@@ -28,7 +28,8 @@ pub(in crate::library) struct BulkParts {
     pub(in crate::library) general: gtk::Box,
     /// A utility's labelled main action (Add Location, Change Date); `utilities` labels it.
     pub(in crate::library) task: gtk::Button,
-    pub(in crate::library) task_content: libadwaita::ButtonContent,
+    pub(in crate::library) task_icon: gtk::Image,
+    pub(in crate::library) task_label: gtk::Label,
     pub(in crate::library::window_layout) secondary: gtk::Box,
     pub(in crate::library) trash: TrashControls,
 }
@@ -106,9 +107,8 @@ pub(super) fn build_bulk_bar() -> BulkParts {
         .ellipsize(gtk::pango::EllipsizeMode::End)
         .build();
     let actions = build_bulk_actions();
-    let task_content = libadwaita::ButtonContent::builder()
-        .can_shrink(true)
-        .build();
+    let (task_content, task_icon, task_label) =
+        crate::library::button_content::icon_label("", "", true);
     let task = gtk::Button::builder()
         .child(&task_content)
         .css_classes(["suggested-action"])
@@ -133,7 +133,8 @@ pub(super) fn build_bulk_bar() -> BulkParts {
         jobs: actions.jobs,
         general,
         task,
-        task_content,
+        task_icon,
+        task_label,
         secondary,
         trash: actions.trash,
     }

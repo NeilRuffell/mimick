@@ -38,6 +38,7 @@ mod archive;
 pub mod asset_model;
 pub mod asset_object;
 mod bottom_nav;
+mod button_content;
 mod bulk_date;
 mod bulk_more;
 mod bulk_overflow;
