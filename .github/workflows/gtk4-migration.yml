@@ -1,0 +1,37 @@
+name: GTK4 migration checks
+
+on:
+  push:
+    branches: ["feat/pure-gtk4"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gtk4-migration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-26.04
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm --needed gtk4 libadwaita glib2 pkgconf base-devel libsecret git libheif libshumate cmake nasm clang gettext gstreamer gst-plugins-base-libs gst-plugins-bad-libs lcms2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+      - name: Record dependency versions
+        run: |
+          rustc --version
+          pkg-config --modversion gtk4 libadwaita-1 libheif shumate-1.0 gstreamer-1.0
+      - name: Check all targets
+        run: cargo check --locked --all-targets
+      - name: Run existing tests
+        run: cargo test --locked
